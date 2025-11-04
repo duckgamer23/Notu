@@ -1,0 +1,309 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleEmployee Portal - HRMStitle
+    link rel=stylesheet href=employee-portal-styles.css
+head
+body
+    !-- Header --
+    header class=header
+        div class=header-left
+            button class=menu-toggle id=menuToggle☰button
+            h1Employee Portalh1
+        div
+        div class=header-right
+            div class=user-info id=userInfo
+                span class=user-avatar id=userAvatar👤span
+                span class=user-name id=userNameEmployeespan
+            div
+            button class=logout-btn onclick=handleLogout()Logoutbutton
+        div
+    header
+
+    !-- Main Content --
+    div class=container
+        !-- Sidebar Navigation --
+        aside class=sidebar id=sidebar
+            nav class=sidebar-nav
+                a href=# class=nav-item active data-page=dashboard onclick=showPage('dashboard')
+                    span class=nav-icon📊span
+                    spanDashboardspan
+                a
+                a href=# class=nav-item data-page=profile onclick=showPage('profile')
+                    span class=nav-icon👤span
+                    spanMy Profilespan
+                a
+                a href=# class=nav-item data-page=attendance onclick=showPage('attendance')
+                    span class=nav-icon📅span
+                    spanAttendancespan
+                a
+                a href=# class=nav-item data-page=leaves onclick=showPage('leaves')
+                    span class=nav-icon🏖️span
+                    spanLeave Requestsspan
+                a
+                a href=# class=nav-item data-page=payslip onclick=showPage('payslip')
+                    span class=nav-icon💰span
+                    spanPayslipsspan
+                a
+            nav
+        aside
+
+        !-- Content Area --
+        main class=main-content
+            !-- Dashboard Page --
+            div class=page active id=dashboard
+                div class=page-header
+                    h2Dashboardh2
+                    pWelcome back! Here's your overviewp
+                div
+
+                div class=stats-grid
+                    div class=stat-card
+                        div class=stat-icon blue📅div
+                        div class=stat-info
+                            h3 id=totalAttendance0h3
+                            pDays Present (This Month)p
+                        div
+                    div
+                    div class=stat-card
+                        div class=stat-icon green🏖️div
+                        div class=stat-info
+                            h3 id=availableLeaves0h3
+                            pAvailable Leavesp
+                        div
+                    div
+                    div class=stat-card
+                        div class=stat-icon orange⏰div
+                        div class=stat-info
+                            h3 id=pendingLeaves0h3
+                            pPending Leavesp
+                        div
+                    div
+                    div class=stat-card
+                        div class=stat-icon purple✅div
+                        div class=stat-info
+                            h3 id=statusTodayAbsenth3
+                            pToday's Statusp
+                        div
+                    div
+                div
+
+                div class=dashboard-grid
+                    div class=dashboard-card
+                        h3Quick Actionsh3
+                        div class=quick-actions
+                            button class=action-btn onclick=markAttendance()
+                                span✅span
+                                spanMark Attendancespan
+                            button
+                            button class=action-btn onclick=showPage('leaves')
+                                span🏖️span
+                                spanRequest Leavespan
+                            button
+                            button class=action-btn onclick=showPage('profile')
+                                span👤span
+                                spanView Profilespan
+                            button
+                            button class=action-btn onclick=showPage('payslip')
+                                span💰span
+                                spanView Payslipsspan
+                            button
+                        div
+                    div
+                    div class=dashboard-card
+                        h3Recent Activitiesh3
+                        div id=recentActivities class=activity-list
+                            p class=empty-stateNo recent activitiesp
+                        div
+                    div
+                div
+            div
+
+            !-- Profile Page --
+            div class=page id=profile
+                div class=page-header
+                    h2My Profileh2
+                    button class=btn-secondary onclick=editProfile()Edit Profilebutton
+                div
+
+                div class=profile-container
+                    div class=profile-card
+                        div class=profile-header
+                            div class=profile-avatar-large id=profileAvatarLarge👤div
+                            h2 id=profileNameEmployee Nameh2
+                            p id=profilePositionPositionp
+                            p id=profileDepartmentDepartmentp
+                        div
+                        div class=profile-details
+                            div class=detail-row
+                                span class=detail-labelEmployee IDspan
+                                span class=detail-value id=profileEmpId-span
+                            div
+                            div class=detail-row
+                                span class=detail-labelEmailspan
+                                span class=detail-value id=profileEmail-span
+                            div
+                            div class=detail-row
+                                span class=detail-labelPhonespan
+                                span class=detail-value id=profilePhone-span
+                            div
+                            div class=detail-row
+                                span class=detail-labelJoin Datespan
+                                span class=detail-value id=profileJoinDate-span
+                            div
+                            div class=detail-row
+                                span class=detail-labelAddressspan
+                                span class=detail-value id=profileAddress-span
+                            div
+                        div
+                    div
+                div
+            div
+
+            !-- Attendance Page --
+            div class=page id=attendance
+                div class=page-header
+                    h2My Attendanceh2
+                    div class=page-actions
+                        input type=month id=attendanceMonth class=date-input value=
+                    div
+                div
+
+                div class=attendance-stats
+                    div class=attendance-stat-card
+                        h3Presenth3
+                        p class=stat-number id=presentCount0p
+                    div
+                    div class=attendance-stat-card
+                        h3Absenth3
+                        p class=stat-number id=absentCount0p
+                    div
+                    div class=attendance-stat-card
+                        h3Leaveh3
+                        p class=stat-number id=leaveCount0p
+                    div
+                div
+
+                div class=attendance-calendar-container
+                    div id=attendanceCalendar class=attendance-calendar
+                        !-- Calendar will be generated here --
+                    div
+                div
+
+                div class=attendance-history
+                    h3Attendance Historyh3
+                    table class=data-table
+                        thead
+                            tr
+                                thDateth
+                                thStatusth
+                                thCheck Inth
+                                thCheck Outth
+                                thHoursth
+                            tr
+                        thead
+                        tbody id=attendanceHistoryBody
+                            tr
+                                td colspan=5 class=empty-stateNo attendance records foundtd
+                            tr
+                        tbody
+                    table
+                div
+            div
+
+            !-- Leave Requests Page --
+            div class=page id=leaves
+                div class=page-header
+                    h2Leave Managementh2
+                    button class=btn-primary onclick=showLeaveRequestForm()Request Leavebutton
+                div
+
+                div class=leave-balance-card
+                    h3Leave Balanceh3
+                    div class=leave-balance-grid
+                        div class=balance-item
+                            span class=balance-labelSick Leavespan
+                            span class=balance-value id=sickLeaveBalance0  12span
+                        div
+                        div class=balance-item
+                            span class=balance-labelCasual Leavespan
+                            span class=balance-value id=casualLeaveBalance0  12span
+                        div
+                        div class=balance-item
+                            span class=balance-labelEarned Leavespan
+                            span class=balance-value id=earnedLeaveBalance0  12span
+                        div
+                    div
+                div
+
+                div class=leaves-container
+                    h3My Leave Requestsh3
+                    div id=myLeavesList class=leaves-list
+                        p class=empty-stateNo leave requests foundp
+                    div
+                div
+            div
+
+            !-- Payslip Page --
+            div class=page id=payslip
+                div class=page-header
+                    h2Payslipsh2
+                    div class=page-actions
+                        select id=payslipYear class=filter-select
+                            option value=20242024option
+                            option value=20232023option
+                        select
+                    div
+                div
+
+                div id=payslipsList class=payslips-grid
+                    p class=empty-stateNo payslips availablep
+                div
+            div
+        main
+    div
+
+    !-- Modal for Leave Request --
+    div id=leaveRequestModal class=modal
+        div class=modal-content
+            span class=close-modal onclick=closeLeaveRequestModal()&times;span
+            h2Request Leaveh2
+            form id=leaveRequestForm class=leave-form
+                div class=form-group
+                    label for=leaveTypeLeave Type label
+                    select id=leaveType name=leaveType required
+                        option value=Select Leave Typeoption
+                        option value=Sick LeaveSick Leaveoption
+                        option value=Casual LeaveCasual Leaveoption
+                        option value=Earned LeaveEarned Leaveoption
+                    select
+                div
+                div class=form-group
+                    label for=leaveStartDateStart Date label
+                    input type=date id=leaveStartDate name=leaveStartDate required
+                div
+                div class=form-group
+                    label for=leaveEndDateEnd Date label
+                    input type=date id=leaveEndDate name=leaveEndDate required
+                div
+                div class=form-group
+                    label for=leaveDaysNumber of Dayslabel
+                    input type=number id=leaveDays name=leaveDays readonly
+                div
+                div class=form-group
+                    label for=leaveReasonReason label
+                    textarea id=leaveReason name=leaveReason rows=4 required placeholder=Enter reason for leavetextarea
+                div
+                div class=form-actions
+                    button type=button class=btn-secondary onclick=closeLeaveRequestModal()Cancelbutton
+                    button type=submit class=btn-primarySubmit Requestbutton
+                div
+            form
+        div
+    div
+
+    script src=employee-portal-script.jsscript
+body
+html
